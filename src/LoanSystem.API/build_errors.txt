@@ -1,0 +1,13 @@
+MSBuild version 17.3.2+561848881 for .NET
+  Determinando los proyectos que se van a restaurar...
+  Todos los proyectos est n actualizados para la restauraci¢n.
+  LoanSystem.Domain -> C:\Users\aalva\Desktop\Prurba_markers\backend\src\LoanSystem.Domain\bin\Debug\net6.0\LoanSystem.Domain.dll
+  LoanSystem.Application -> C:\Users\aalva\Desktop\Prurba_markers\backend\src\LoanSystem.Application\bin\Debug\net6.0\LoanSystem.Application.dll
+  LoanSystem.Infrastructure -> C:\Users\aalva\Desktop\Prurba_markers\backend\src\LoanSystem.Infrastructure\bin\Debug\net6.0\LoanSystem.Infrastructure.dll
+  LoanSystem.API -> C:\Users\aalva\Desktop\Prurba_markers\backend\src\LoanSystem.API\bin\Debug\net6.0\LoanSystem.API.dll
+
+Compilaci¢n correcta.
+    0 Advertencia(s)
+    0 Errores
+
+Tiempo transcurrido 00:00:04.21

@@ -1,0 +1,15 @@
+C:\Users\aalva\Desktop\Prurba_markers\backend\src\LoanSystem.Application\bin\Debug\net6.0\LoanSystem.Application.deps.json
+C:\Users\aalva\Desktop\Prurba_markers\backend\src\LoanSystem.Application\bin\Debug\net6.0\LoanSystem.Application.dll
+C:\Users\aalva\Desktop\Prurba_markers\backend\src\LoanSystem.Application\bin\Debug\net6.0\LoanSystem.Application.pdb
+C:\Users\aalva\Desktop\Prurba_markers\backend\src\LoanSystem.Application\bin\Debug\net6.0\LoanSystem.Domain.dll
+C:\Users\aalva\Desktop\Prurba_markers\backend\src\LoanSystem.Application\bin\Debug\net6.0\LoanSystem.Domain.pdb
+C:\Users\aalva\Desktop\Prurba_markers\backend\src\LoanSystem.Application\obj\Debug\net6.0\LoanSystem.Application.csproj.AssemblyReference.cache
+C:\Users\aalva\Desktop\Prurba_markers\backend\src\LoanSystem.Application\obj\Debug\net6.0\LoanSystem.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\aalva\Desktop\Prurba_markers\backend\src\LoanSystem.Application\obj\Debug\net6.0\LoanSystem.Application.AssemblyInfoInputs.cache
+C:\Users\aalva\Desktop\Prurba_markers\backend\src\LoanSystem.Application\obj\Debug\net6.0\LoanSystem.Application.AssemblyInfo.cs
+C:\Users\aalva\Desktop\Prurba_markers\backend\src\LoanSystem.Application\obj\Debug\net6.0\LoanSystem.Application.csproj.CoreCompileInputs.cache
+C:\Users\aalva\Desktop\Prurba_markers\backend\src\LoanSystem.Application\obj\Debug\net6.0\LoanSystem.Application.dll
+C:\Users\aalva\Desktop\Prurba_markers\backend\src\LoanSystem.Application\obj\Debug\net6.0\refint\LoanSystem.Application.dll
+C:\Users\aalva\Desktop\Prurba_markers\backend\src\LoanSystem.Application\obj\Debug\net6.0\LoanSystem.Application.pdb
+C:\Users\aalva\Desktop\Prurba_markers\backend\src\LoanSystem.Application\obj\Debug\net6.0\ref\LoanSystem.Application.dll
+C:\Users\aalva\Desktop\Prurba_markers\backend\src\LoanSystem.Application\obj\Debug\net6.0\LoanSystem.Application.csproj.CopyComplete

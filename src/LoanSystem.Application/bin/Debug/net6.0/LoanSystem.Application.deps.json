@@ -1,0 +1,36 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v6.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v6.0": {
+      "LoanSystem.Application/1.0.0": {
+        "dependencies": {
+          "LoanSystem.Domain": "1.0.0"
+        },
+        "runtime": {
+          "LoanSystem.Application.dll": {}
+        }
+      },
+      "LoanSystem.Domain/1.0.0": {
+        "runtime": {
+          "LoanSystem.Domain.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "LoanSystem.Application/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "LoanSystem.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

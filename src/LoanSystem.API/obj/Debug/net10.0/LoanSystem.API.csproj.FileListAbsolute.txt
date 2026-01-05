@@ -1,0 +1,9 @@
+C:\Users\aalva\Desktop\Prurba_markers\src\LoanSystem.API\obj\Debug\net10.0\LoanSystem.API.csproj.AssemblyReference.cache
+C:\Users\aalva\Desktop\Prurba_markers\src\LoanSystem.API\obj\Debug\net10.0\rpswa.dswa.cache.json
+C:\Users\aalva\Desktop\Prurba_markers\src\LoanSystem.API\obj\Debug\net10.0\LoanSystem.API.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\aalva\Desktop\Prurba_markers\src\LoanSystem.API\obj\Debug\net10.0\LoanSystem.API.AssemblyInfoInputs.cache
+C:\Users\aalva\Desktop\Prurba_markers\src\LoanSystem.API\obj\Debug\net10.0\LoanSystem.API.AssemblyInfo.cs
+C:\Users\aalva\Desktop\Prurba_markers\src\LoanSystem.API\obj\Debug\net10.0\LoanSystem.API.csproj.CoreCompileInputs.cache
+C:\Users\aalva\Desktop\Prurba_markers\src\LoanSystem.API\obj\Debug\net10.0\LoanSystem.API.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\aalva\Desktop\Prurba_markers\src\LoanSystem.API\obj\Debug\net10.0\LoanSystem.API.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\aalva\Desktop\Prurba_markers\src\LoanSystem.API\obj\Debug\net10.0\LoanSystem.API.sourcelink.json
