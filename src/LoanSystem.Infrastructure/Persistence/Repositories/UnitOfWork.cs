@@ -3,9 +3,6 @@ using Microsoft.EntityFrameworkCore.Storage;
 
 namespace LoanSystem.Infrastructure.Persistence.Repositories;
 
-/// <summary>
-/// Implementación de Unit of Work para manejo de transacciones
-/// </summary>
 public class UnitOfWork : IUnitOfWork
 {
     private readonly LoanDbContext _context;
@@ -31,7 +28,7 @@ public class UnitOfWork : IUnitOfWork
         try
         {
             await _context.SaveChangesAsync(cancellationToken);
-            
+
             if (_transaction != null)
             {
                 await _transaction.CommitAsync(cancellationToken);

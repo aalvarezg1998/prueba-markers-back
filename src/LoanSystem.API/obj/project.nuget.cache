@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "O9bTophKdx0+KQw2ViyWydnQBCyvpPyxnkUwpBf/wCvS4PR2NXTn5egw28wBY2T8S+hx8InYveuwwIiCuQMQYw==",
+  "dgSpecHash": "btsQcay8LvnQ2WYh8ImSBCWtPn61hY7mV31YJJAf0ZOD9nqPesnq5712K2nJtzJzIG2xX4HqWFEzvc7LZvyUvw==",
   "success": true,
-  "projectFilePath": "C:\\Users\\aalva\\Desktop\\Prurba_markers\\backend\\src\\LoanSystem.API\\LoanSystem.API.csproj",
+  "projectFilePath": "C:\\Users\\aalva\\Desktop\\SEEK\\.Net\\prueba-markers-back\\src\\LoanSystem.API\\LoanSystem.API.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\aalva\\.nuget\\packages\\bcrypt.net-next\\4.0.3\\bcrypt.net-next.4.0.3.nupkg.sha512",
     "C:\\Users\\aalva\\.nuget\\packages\\microsoft.aspnetcore.authentication.jwtbearer\\6.0.36\\microsoft.aspnetcore.authentication.jwtbearer.6.0.36.nupkg.sha512",

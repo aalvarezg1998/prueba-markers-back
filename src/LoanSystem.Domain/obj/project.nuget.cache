@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "RUtnOxLiT5fbalhD0dcVISPNFe+yRuEdiTiWF9gd6bd7Jyvb87iG9ls4vJmGYv6pxkFUrCI7qKQjXSyhKwp8yg==",
+  "dgSpecHash": "5l87WmQ6vAEJ9OcK76+B9g9329Az2IK4wbkItO47K/AWD+Lv5bscxyHL//xbH8xuEQukCzRiqU/AbsrFtQ8JbQ==",
   "success": true,
-  "projectFilePath": "C:\\Users\\aalva\\Desktop\\Prurba_markers\\backend\\src\\LoanSystem.Domain\\LoanSystem.Domain.csproj",
+  "projectFilePath": "C:\\Users\\aalva\\Desktop\\SEEK\\.Net\\prueba-markers-back\\src\\LoanSystem.Domain\\LoanSystem.Domain.csproj",
   "expectedPackageFiles": [],
   "logs": []
 }

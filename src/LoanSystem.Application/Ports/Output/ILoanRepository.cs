@@ -3,9 +3,6 @@ using LoanSystem.Domain.Enums;
 
 namespace LoanSystem.Application.Ports.Output;
 
-/// <summary>
-/// Puerto de salida: Repositorio de préstamos
-/// </summary>
 public interface ILoanRepository
 {
     Task<Loan?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default);

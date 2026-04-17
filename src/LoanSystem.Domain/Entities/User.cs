@@ -3,9 +3,6 @@ using LoanSystem.Domain.Exceptions;
 
 namespace LoanSystem.Domain.Entities;
 
-/// <summary>
-/// Entidad de dominio: Usuario del sistema
-/// </summary>
 public class User
 {
     public Guid Id { get; private set; }
@@ -15,15 +12,12 @@ public class User
     public UserRole Role { get; private set; }
     public DateTime CreatedAt { get; private set; }
     public DateTime? UpdatedAt { get; private set; }
-    
-    // Navegación: Un usuario puede tener múltiples préstamos
+
     private readonly List<Loan> _loans = new();
     public IReadOnlyCollection<Loan> Loans => _loans.AsReadOnly();
 
-    // Constructor privado para EF Core
     private User() { }
 
-    // Factory method para crear un nuevo usuario
     public static User Create(string email, string passwordHash, string fullName, UserRole role)
     {
         ValidateEmail(email);
@@ -41,7 +35,6 @@ public class User
         };
     }
 
-    // Métodos de negocio
     public void UpdateProfile(string fullName)
     {
         ValidateFullName(fullName);
@@ -60,13 +53,11 @@ public class User
 
     public bool CanRequestLoan()
     {
-        // Regla de negocio: Solo usuarios regulares pueden solicitar préstamos
         if (Role != UserRole.User)
         {
             return false;
         }
 
-        // Regla de negocio: No puede tener más de 3 préstamos pendientes
         var pendingLoans = _loans.Count(l => l.Status == LoanStatus.Pending);
         return pendingLoans < 3;
     }
@@ -81,7 +72,6 @@ public class User
         _loans.Add(loan);
     }
 
-    // Validaciones privadas
     private static void ValidateEmail(string email)
     {
         if (string.IsNullOrWhiteSpace(email))

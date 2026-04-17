@@ -1,12 +1,8 @@
 using LoanSystem.Application.Ports.Output;
 using Microsoft.Extensions.Caching.Memory;
-using System.Text.Json;
 
 namespace LoanSystem.Infrastructure.Cache;
 
-/// <summary>
-/// Servicio de caché en memoria
-/// </summary>
 public class MemoryCacheService : ICacheService
 {
     private readonly IMemoryCache _cache;
@@ -39,10 +35,9 @@ public class MemoryCacheService : ICacheService
         }
         else
         {
-            cacheOptions.SetAbsoluteExpiration(TimeSpan.FromMinutes(10)); // Default: 10 minutos
+            cacheOptions.SetAbsoluteExpiration(TimeSpan.FromMinutes(10));
         }
 
-        // Callback para remover la key del tracking cuando expire
         cacheOptions.RegisterPostEvictionCallback((k, v, r, s) =>
         {
             lock (_lock)

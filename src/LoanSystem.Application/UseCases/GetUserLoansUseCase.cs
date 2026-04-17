@@ -1,12 +1,8 @@
 using LoanSystem.Application.DTOs;
 using LoanSystem.Application.Ports.Output;
-using LoanSystem.Domain.Exceptions;
 
 namespace LoanSystem.Application.UseCases;
 
-/// <summary>
-/// Caso de uso: Obtener préstamos de un usuario
-/// </summary>
 public class GetUserLoansUseCase
 {
     private readonly ILoanRepository _loanRepository;
@@ -26,18 +22,16 @@ public class GetUserLoansUseCase
     {
         try
         {
-            // Intentar obtener del caché
             var cacheKey = $"user-loans-{userId}";
             var cachedLoans = await _cacheService.GetAsync<List<LoanDto>>(cacheKey, cancellationToken);
-            
+
             if (cachedLoans != null)
             {
                 return Result<IEnumerable<LoanDto>>.Success(cachedLoans);
             }
 
-            // Obtener de la base de datos
             var loans = await _loanRepository.GetByUserIdAsync(userId, cancellationToken);
-            
+
             var loanDtos = loans.Select(loan => new LoanDto(
                 loan.Id,
                 loan.UserId,
@@ -55,7 +49,6 @@ public class GetUserLoansUseCase
                 loan.RejectionReason
             )).ToList();
 
-            // Guardar en caché por 10 minutos
             await _cacheService.SetAsync(
                 cacheKey,
                 loanDtos,

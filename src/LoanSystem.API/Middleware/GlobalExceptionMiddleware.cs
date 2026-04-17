@@ -1,11 +1,9 @@
 using System.Net;
 using System.Text.Json;
+using LoanSystem.Domain.Exceptions;
 
 namespace LoanSystem.API.Middleware;
 
-/// <summary>
-/// Middleware global para manejo de excepciones
-/// </summary>
 public class GlobalExceptionMiddleware
 {
     private readonly RequestDelegate _next;
@@ -37,13 +35,15 @@ public class GlobalExceptionMiddleware
 
     private Task HandleExceptionAsync(HttpContext context, Exception exception)
     {
+        var (statusCode, errorMessage) = MapException(exception);
+
         context.Response.ContentType = "application/json";
-        context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
+        context.Response.StatusCode = (int)statusCode;
 
         var response = new
         {
-            error = "An internal server error occurred.",
-            message = _environment.IsDevelopment() ? exception.Message : "Please contact support.",
+            error = errorMessage,
+            message = _environment.IsDevelopment() ? exception.Message : errorMessage,
             stackTrace = _environment.IsDevelopment() ? exception.StackTrace : null
         };
 
@@ -54,11 +54,18 @@ public class GlobalExceptionMiddleware
 
         return context.Response.WriteAsync(jsonResponse);
     }
+
+    private static (HttpStatusCode statusCode, string message) MapException(Exception exception) =>
+        exception switch
+        {
+            ValidationException => (HttpStatusCode.BadRequest, exception.Message),
+            BusinessRuleException => (HttpStatusCode.BadRequest, exception.Message),
+            EntityNotFoundException => (HttpStatusCode.NotFound, exception.Message),
+            UnauthorizedAccessException => (HttpStatusCode.Unauthorized, "Unauthorized access."),
+            _ => (HttpStatusCode.InternalServerError, "An internal server error occurred.")
+        };
 }
 
-/// <summary>
-/// Extensión para registrar el middleware
-/// </summary>
 public static class GlobalExceptionMiddlewareExtensions
 {
     public static IApplicationBuilder UseGlobalExceptionHandler(this IApplicationBuilder app)

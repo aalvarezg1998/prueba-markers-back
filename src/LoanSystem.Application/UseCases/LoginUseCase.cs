@@ -3,9 +3,6 @@ using LoanSystem.Application.Ports.Output;
 
 namespace LoanSystem.Application.UseCases;
 
-/// <summary>
-/// Caso de uso: Iniciar sesión
-/// </summary>
 public class LoginUseCase
 {
     private readonly IUserRepository _userRepository;
@@ -25,21 +22,18 @@ public class LoginUseCase
     {
         try
         {
-            // Buscar usuario por email
             var user = await _userRepository.GetByEmailAsync(request.Email, cancellationToken);
-            
+
             if (user == null)
             {
                 return Result<AuthResponse>.Failure("Invalid email or password.");
             }
 
-            // Verificar contraseña
             if (!_authService.VerifyPassword(request.Password, user.PasswordHash))
             {
                 return Result<AuthResponse>.Failure("Invalid email or password.");
             }
 
-            // Generar token
             var token = _authService.GenerateToken(
                 user.Id,
                 user.Email,

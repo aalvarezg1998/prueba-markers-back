@@ -1,8 +1,5 @@
 namespace LoanSystem.Application.Ports.Output;
 
-/// <summary>
-/// Puerto de salida: Servicio de autenticación
-/// </summary>
 public interface IAuthService
 {
     string HashPassword(string password);

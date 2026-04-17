@@ -14,11 +14,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\aalva\\Desktop\\Prurba_markers\\backend\\src\\LoanSystem.Domain\\LoanSystem.Domain.csproj",
+      "projectUniqueName": "C:\\Users\\aalva\\Desktop\\SEEK\\.Net\\prueba-markers-back\\src\\LoanSystem.Domain\\LoanSystem.Domain.csproj",
       "projectName": "LoanSystem.Domain",
-      "projectPath": "C:\\Users\\aalva\\Desktop\\Prurba_markers\\backend\\src\\LoanSystem.Domain\\LoanSystem.Domain.csproj",
+      "projectPath": "C:\\Users\\aalva\\Desktop\\SEEK\\.Net\\prueba-markers-back\\src\\LoanSystem.Domain\\LoanSystem.Domain.csproj",
       "packagesPath": "C:\\Users\\aalva\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\aalva\\Desktop\\Prurba_markers\\backend\\src\\LoanSystem.Domain\\obj\\",
+      "outputPath": "C:\\Users\\aalva\\Desktop\\SEEK\\.Net\\prueba-markers-back\\src\\LoanSystem.Domain\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -45,11 +45,6 @@
         "warnAsError": [
           "NU1605"
         ]
-      },
-      "restoreAuditProperties": {
-        "enableAudit": "true",
-        "auditLevel": "low",
-        "auditMode": "direct"
       }
     },
     "frameworks": {

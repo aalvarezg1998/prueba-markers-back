@@ -2,9 +2,6 @@ using LoanSystem.Domain.Entities;
 
 namespace LoanSystem.Application.Ports.Output;
 
-/// <summary>
-/// Puerto de salida: Repositorio de usuarios
-/// </summary>
 public interface IUserRepository
 {
     Task<User?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default);

@@ -13,27 +13,18 @@ using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// ============================================
-// CONFIGURACIÓN DE SERVICIOS
-// ============================================
-
-// Database
 builder.Services.AddDbContext<LoanDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// Repositories (Output Ports)
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<ILoanRepository, LoanRepository>();
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
-// Services (Output Ports)
 builder.Services.AddScoped<IAuthService, JwtAuthService>();
 builder.Services.AddSingleton<ICacheService, MemoryCacheService>();
 
-// Memory Cache
 builder.Services.AddMemoryCache();
 
-// Use Cases (Application Layer)
 builder.Services.AddScoped<RegisterUserUseCase>();
 builder.Services.AddScoped<LoginUseCase>();
 builder.Services.AddScoped<RequestLoanUseCase>();
@@ -42,7 +33,6 @@ builder.Services.AddScoped<GetAllLoansUseCase>();
 builder.Services.AddScoped<ApproveLoanUseCase>();
 builder.Services.AddScoped<RejectLoanUseCase>();
 
-// JWT Authentication
 var jwtSettings = builder.Configuration.GetSection("JwtSettings");
 var secretKey = jwtSettings["SecretKey"] ?? throw new InvalidOperationException("JWT SecretKey is not configured");
 
@@ -68,7 +58,6 @@ builder.Services.AddAuthentication(options =>
 
 builder.Services.AddAuthorization();
 
-// CORS
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowFrontend", policy =>
@@ -80,14 +69,12 @@ builder.Services.AddCors(options =>
     });
 });
 
-// Controllers
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
     {
         options.JsonSerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter());
     });
 
-// Swagger/OpenAPI
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
@@ -103,7 +90,6 @@ builder.Services.AddSwaggerGen(c =>
         }
     });
 
-    // Configuración de seguridad JWT en Swagger
     c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
         Description = "JWT Authorization header using the Bearer scheme. Example: \"Bearer {token}\"",
@@ -129,45 +115,33 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
-// Logging
 builder.Logging.ClearProviders();
 builder.Logging.AddConsole();
 builder.Logging.AddDebug();
 
 var app = builder.Build();
 
-// ============================================
-// CONFIGURACIÓN DEL PIPELINE HTTP
-// ============================================
-
-// Global Exception Handler
 app.UseGlobalExceptionHandler();
 
-// Swagger (Development & Production)
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI(c =>
     {
         c.SwaggerEndpoint("/swagger/v1/swagger.json", "Loan System API v1");
-        c.RoutePrefix = string.Empty; // Swagger en la raíz
+        c.RoutePrefix = string.Empty;
     });
 }
 
-// HTTPS Redirection
 app.UseHttpsRedirection();
 
-// CORS
 app.UseCors("AllowFrontend");
 
-// Authentication & Authorization
 app.UseAuthentication();
 app.UseAuthorization();
 
-// Controllers
 app.MapControllers();
 
-// Health Check
 app.MapGet("/health", () => Results.Ok(new
 {
     status = "Healthy",
@@ -177,37 +151,24 @@ app.MapGet("/health", () => Results.Ok(new
 .WithName("HealthCheck")
 .WithTags("Health");
 
-// ============================================
-// INICIALIZACIÓN DE BASE DE DATOS
-// ============================================
-
-// Aplicar migraciones automáticamente en desarrollo
 if (app.Environment.IsDevelopment())
 {
     using var scope = app.Services.CreateScope();
     var dbContext = scope.ServiceProvider.GetRequiredService<LoanDbContext>();
-    
+
     try
     {
-        dbContext.Database.Migrate();
-        app.Logger.LogInformation("Database migrations applied successfully");
+        // Recrear el esquema desde el modelo actual: no hay migraciones y una BD con
+        // esquema anterior impediría loguear.
+        await DbInitializer.SeedAsync(dbContext, recreate: true);
+        app.Logger.LogInformation("Database schema recreated + seed applied successfully");
     }
     catch (Exception ex)
-
     {
-        Console.WriteLine("---------- MIGRATION ERROR START ----------");
-        if (ex is System.IO.FileNotFoundException fnf)
-        {
-             Console.WriteLine("MISSING FILE: " + fnf.FileName);
-             Console.WriteLine("FUSION LOG: " + fnf.FusionLog);
-        }
-        Console.WriteLine(ex.ToString());
-        Console.WriteLine("---------- MIGRATION ERROR END ----------");
-        app.Logger.LogError(ex, "An error occurred while migrating the database");
+        app.Logger.LogError(ex, "An error occurred while migrating/seeding the database");
     }
 }
 
-app.Logger.LogInformation("🚀 Loan Management System API started successfully");
-app.Logger.LogInformation("📚 Swagger UI available at: {Url}", app.Environment.IsDevelopment() ? "https://localhost:7001" : "N/A");
+app.Logger.LogInformation("Loan Management System API started successfully");
 
 app.Run();

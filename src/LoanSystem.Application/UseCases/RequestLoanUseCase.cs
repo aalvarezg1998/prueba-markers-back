@@ -5,9 +5,6 @@ using LoanSystem.Domain.Exceptions;
 
 namespace LoanSystem.Application.UseCases;
 
-/// <summary>
-/// Caso de uso: Solicitar un préstamo
-/// </summary>
 public class RequestLoanUseCase
 {
     private readonly IUserRepository _userRepository;
@@ -34,15 +31,13 @@ public class RequestLoanUseCase
     {
         try
         {
-            // Obtener usuario
             var user = await _userRepository.GetByIdAsync(userId, cancellationToken);
-            
+
             if (user == null)
             {
                 return Result<LoanDto>.Failure("User not found.");
             }
 
-            // Validar que el usuario puede solicitar préstamos
             if (!user.CanRequestLoan())
             {
                 return Result<LoanDto>.Failure(
@@ -50,7 +45,6 @@ public class RequestLoanUseCase
                 );
             }
 
-            // Crear préstamo usando el factory method del dominio
             var loan = Loan.Create(
                 userId,
                 request.Amount,
@@ -58,15 +52,12 @@ public class RequestLoanUseCase
                 request.Purpose
             );
 
-            // Persistir
             await _loanRepository.AddAsync(loan, cancellationToken);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-            // Invalidar caché de préstamos del usuario
             await _cacheService.RemoveAsync($"user-loans-{userId}", cancellationToken);
             await _cacheService.RemoveAsync("all-loans", cancellationToken);
 
-            // Mapear a DTO
             var loanDto = new LoanDto(
                 loan.Id,
                 loan.UserId,

@@ -6,9 +6,6 @@ using System.Security.Claims;
 
 namespace LoanSystem.API.Controllers;
 
-/// <summary>
-/// Controlador de préstamos
-/// </summary>
 [ApiController]
 [Route("api/[controller]")]
 [Produces("application/json")]
@@ -38,9 +35,6 @@ public class LoansController : ControllerBase
         _logger = logger;
     }
 
-    /// <summary>
-    /// Solicitar un nuevo préstamo (solo usuarios regulares)
-    /// </summary>
     [HttpPost]
     [Authorize(Roles = "User")]
     [ProducesResponseType(typeof(LoanDto), StatusCodes.Status201Created)]
@@ -65,9 +59,6 @@ public class LoansController : ControllerBase
         return CreatedAtAction(nameof(GetMyLoans), new { }, result.Data);
     }
 
-    /// <summary>
-    /// Obtener mis préstamos
-    /// </summary>
     [HttpGet("my-loans")]
     [ProducesResponseType(typeof(IEnumerable<LoanDto>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -87,9 +78,6 @@ public class LoansController : ControllerBase
         return Ok(result.Data);
     }
 
-    /// <summary>
-    /// Obtener todos los préstamos (solo administradores)
-    /// </summary>
     [HttpGet]
     [Authorize(Roles = "Admin")]
     [ProducesResponseType(typeof(IEnumerable<LoanDto>), StatusCodes.Status200OK)]
@@ -110,9 +98,6 @@ public class LoansController : ControllerBase
         return Ok(result.Data);
     }
 
-    /// <summary>
-    /// Aprobar un préstamo (solo administradores)
-    /// </summary>
     [HttpPut("{id}/approve")]
     [Authorize(Roles = "Admin")]
     [ProducesResponseType(typeof(LoanDto), StatusCodes.Status200OK)]
@@ -132,12 +117,12 @@ public class LoansController : ControllerBase
         if (!result.IsSuccess)
         {
             _logger.LogWarning("Failed to approve loan {LoanId}: {Error}", id, result.ErrorMessage);
-            
+
             if (result.ErrorMessage?.Contains("not found") == true)
             {
                 return NotFound(new { error = result.ErrorMessage });
             }
-            
+
             return BadRequest(new { error = result.ErrorMessage });
         }
 
@@ -145,9 +130,6 @@ public class LoansController : ControllerBase
         return Ok(result.Data);
     }
 
-    /// <summary>
-    /// Rechazar un préstamo (solo administradores)
-    /// </summary>
     [HttpPut("{id}/reject")]
     [Authorize(Roles = "Admin")]
     [ProducesResponseType(typeof(LoanDto), StatusCodes.Status200OK)]
@@ -168,12 +150,12 @@ public class LoansController : ControllerBase
         if (!result.IsSuccess)
         {
             _logger.LogWarning("Failed to reject loan {LoanId}: {Error}", id, result.ErrorMessage);
-            
+
             if (result.ErrorMessage?.Contains("not found") == true)
             {
                 return NotFound(new { error = result.ErrorMessage });
             }
-            
+
             return BadRequest(new { error = result.ErrorMessage });
         }
 
@@ -183,9 +165,9 @@ public class LoansController : ControllerBase
 
     private Guid GetCurrentUserId()
     {
-        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value 
+        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value
             ?? User.FindFirst("sub")?.Value;
-        
+
         if (string.IsNullOrEmpty(userIdClaim))
         {
             throw new UnauthorizedAccessException("User ID not found in token");

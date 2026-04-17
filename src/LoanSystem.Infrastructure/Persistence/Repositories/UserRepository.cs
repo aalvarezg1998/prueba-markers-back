@@ -4,9 +4,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LoanSystem.Infrastructure.Persistence.Repositories;
 
-/// <summary>
-/// Implementación del repositorio de usuarios
-/// </summary>
 public class UserRepository : IUserRepository
 {
     private readonly LoanDbContext _context;

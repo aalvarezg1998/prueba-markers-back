@@ -3,9 +3,6 @@ using LoanSystem.Application.Ports.Output;
 
 namespace LoanSystem.Application.UseCases;
 
-/// <summary>
-/// Caso de uso: Obtener todos los préstamos (solo Admin)
-/// </summary>
 public class GetAllLoansUseCase
 {
     private readonly ILoanRepository _loanRepository;
@@ -24,18 +21,16 @@ public class GetAllLoansUseCase
     {
         try
         {
-            // Intentar obtener del caché
             var cacheKey = "all-loans";
             var cachedLoans = await _cacheService.GetAsync<List<LoanDto>>(cacheKey, cancellationToken);
-            
+
             if (cachedLoans != null)
             {
                 return Result<IEnumerable<LoanDto>>.Success(cachedLoans);
             }
 
-            // Obtener de la base de datos
             var loans = await _loanRepository.GetAllWithUsersAsync(cancellationToken);
-            
+
             var loanDtos = loans.Select(loan => new LoanDto(
                 loan.Id,
                 loan.UserId,
@@ -53,7 +48,6 @@ public class GetAllLoansUseCase
                 loan.RejectionReason
             )).OrderByDescending(l => l.RequestedAt).ToList();
 
-            // Guardar en caché por 5 minutos
             await _cacheService.SetAsync(
                 cacheKey,
                 loanDtos,

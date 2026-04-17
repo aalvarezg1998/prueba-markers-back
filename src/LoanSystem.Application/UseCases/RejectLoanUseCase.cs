@@ -4,9 +4,6 @@ using LoanSystem.Domain.Exceptions;
 
 namespace LoanSystem.Application.UseCases;
 
-/// <summary>
-/// Caso de uso: Rechazar un préstamo (solo Admin)
-/// </summary>
 public class RejectLoanUseCase
 {
     private readonly ILoanRepository _loanRepository;
@@ -29,29 +26,27 @@ public class RejectLoanUseCase
         Guid adminUserId,
         CancellationToken cancellationToken = default)
     {
+        await _unitOfWork.BeginTransactionAsync(cancellationToken);
+
         try
         {
-            // Obtener préstamo con información del usuario
             var loan = await _loanRepository.GetByIdWithUserAsync(loanId, cancellationToken);
-            
+
             if (loan == null)
             {
+                await _unitOfWork.RollbackTransactionAsync(cancellationToken);
                 return Result<LoanDto>.Failure("Loan not found.");
             }
 
-            // Rechazar usando el método del dominio
             loan.Reject(adminUserId, reason);
 
-            // Persistir
             await _loanRepository.UpdateAsync(loan, cancellationToken);
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            await _unitOfWork.CommitTransactionAsync(cancellationToken);
 
-            // Invalidar cachés relevantes
             await _cacheService.RemoveAsync($"user-loans-{loan.UserId}", cancellationToken);
             await _cacheService.RemoveAsync("all-loans", cancellationToken);
             await _cacheService.RemoveAsync("pending-loans", cancellationToken);
 
-            // Mapear a DTO
             var loanDto = new LoanDto(
                 loan.Id,
                 loan.UserId,
@@ -73,14 +68,17 @@ public class RejectLoanUseCase
         }
         catch (ValidationException ex)
         {
+            await _unitOfWork.RollbackTransactionAsync(cancellationToken);
             return Result<LoanDto>.Failure(ex.Message);
         }
         catch (BusinessRuleException ex)
         {
+            await _unitOfWork.RollbackTransactionAsync(cancellationToken);
             return Result<LoanDto>.Failure(ex.Message);
         }
         catch (Exception ex)
         {
+            await _unitOfWork.RollbackTransactionAsync(cancellationToken);
             return Result<LoanDto>.Failure($"An error occurred: {ex.Message}");
         }
     }

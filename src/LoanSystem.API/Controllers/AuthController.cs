@@ -4,9 +4,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace LoanSystem.API.Controllers;
 
-/// <summary>
-/// Controlador de autenticación
-/// </summary>
 [ApiController]
 [Route("api/[controller]")]
 [Produces("application/json")]
@@ -26,12 +23,6 @@ public class AuthController : ControllerBase
         _logger = logger;
     }
 
-    /// <summary>
-    /// Registrar un nuevo usuario
-    /// </summary>
-    /// <param name="request">Datos de registro</param>
-    /// <param name="cancellationToken">Token de cancelación</param>
-    /// <returns>Token JWT y datos del usuario</returns>
     [HttpPost("register")]
     [ProducesResponseType(typeof(AuthResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -53,12 +44,6 @@ public class AuthController : ControllerBase
         return Ok(result.Data);
     }
 
-    /// <summary>
-    /// Iniciar sesión
-    /// </summary>
-    /// <param name="request">Credenciales de login</param>
-    /// <param name="cancellationToken">Token de cancelación</param>
-    /// <returns>Token JWT y datos del usuario</returns>
     [HttpPost("login")]
     [ProducesResponseType(typeof(AuthResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]

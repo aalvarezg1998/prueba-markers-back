@@ -1,8 +1,5 @@
 namespace LoanSystem.Application.Ports.Output;
 
-/// <summary>
-/// Puerto de salida: Servicio de caché
-/// </summary>
 public interface ICacheService
 {
     Task<T?> GetAsync<T>(string key, CancellationToken cancellationToken = default) where T : class;

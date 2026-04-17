@@ -3,9 +3,6 @@ using LoanSystem.Domain.Exceptions;
 
 namespace LoanSystem.Domain.Entities;
 
-/// <summary>
-/// Entidad de dominio: Préstamo bancario
-/// </summary>
 public class Loan
 {
     public Guid Id { get; private set; }
@@ -18,15 +15,12 @@ public class Loan
     public DateTime? ProcessedAt { get; private set; }
     public Guid? ProcessedByUserId { get; private set; }
     public string? RejectionReason { get; private set; }
-    
-    // Navegación
+
     public User User { get; private set; } = null!;
     public User? ProcessedByUser { get; private set; }
 
-    // Constructor privado para EF Core
     private Loan() { }
 
-    // Factory method para crear una nueva solicitud de préstamo
     public static Loan Create(Guid userId, decimal amount, int termMonths, string purpose)
     {
         ValidateAmount(amount);
@@ -45,11 +39,10 @@ public class Loan
         };
     }
 
-    // Métodos de negocio
     public void Approve(Guid adminUserId)
     {
         ValidateCanBeProcessed();
-        
+
         Status = LoanStatus.Approved;
         ProcessedAt = DateTime.UtcNow;
         ProcessedByUserId = adminUserId;
@@ -60,7 +53,7 @@ public class Loan
     {
         ValidateCanBeProcessed();
         ValidateRejectionReason(reason);
-        
+
         Status = LoanStatus.Rejected;
         ProcessedAt = DateTime.UtcNow;
         ProcessedByUserId = adminUserId;
@@ -73,11 +66,9 @@ public class Loan
 
     public decimal CalculateMonthlyPayment()
     {
-        // Fórmula simple de pago mensual (sin interés compuesto para simplificar)
-        // En producción, usar fórmula de amortización real
-        const decimal annualInterestRate = 0.12m; // 12% anual
+        const decimal annualInterestRate = 0.12m;
         var monthlyInterestRate = annualInterestRate / 12;
-        
+
         if (monthlyInterestRate == 0)
         {
             return Amount / TermMonths;
@@ -85,7 +76,7 @@ public class Loan
 
         var numerator = Amount * monthlyInterestRate * (decimal)Math.Pow((double)(1 + monthlyInterestRate), TermMonths);
         var denominator = (decimal)Math.Pow((double)(1 + monthlyInterestRate), TermMonths) - 1;
-        
+
         return Math.Round(numerator / denominator, 2);
     }
 
@@ -94,7 +85,6 @@ public class Loan
         return CalculateMonthlyPayment() * TermMonths;
     }
 
-    // Validaciones privadas
     private void ValidateCanBeProcessed()
     {
         if (Status != LoanStatus.Pending)
@@ -127,7 +117,7 @@ public class Loan
     private static void ValidateTermMonths(int termMonths)
     {
         const int minTerm = 6;
-        const int maxTerm = 360; // 30 años
+        const int maxTerm = 360;
 
         if (termMonths < minTerm)
         {

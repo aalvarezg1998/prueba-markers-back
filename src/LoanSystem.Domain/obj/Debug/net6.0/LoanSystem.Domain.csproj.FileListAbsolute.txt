@@ -10,3 +10,15 @@ C:\Users\aalva\Desktop\Prurba_markers\backend\src\LoanSystem.Domain\obj\Debug\ne
 C:\Users\aalva\Desktop\Prurba_markers\backend\src\LoanSystem.Domain\obj\Debug\net6.0\LoanSystem.Domain.pdb
 C:\Users\aalva\Desktop\Prurba_markers\backend\src\LoanSystem.Domain\obj\Debug\net6.0\ref\LoanSystem.Domain.dll
 C:\Users\aalva\Desktop\Prurba_markers\backend\src\LoanSystem.Domain\obj\Debug\net6.0\LoanSystem.Domain.csproj.AssemblyReference.cache
+C:\Users\aalva\Desktop\SEEK\.Net\prueba-markers-back\src\LoanSystem.Domain\bin\Debug\net6.0\LoanSystem.Domain.deps.json
+C:\Users\aalva\Desktop\SEEK\.Net\prueba-markers-back\src\LoanSystem.Domain\bin\Debug\net6.0\LoanSystem.Domain.dll
+C:\Users\aalva\Desktop\SEEK\.Net\prueba-markers-back\src\LoanSystem.Domain\bin\Debug\net6.0\LoanSystem.Domain.pdb
+C:\Users\aalva\Desktop\SEEK\.Net\prueba-markers-back\src\LoanSystem.Domain\obj\Debug\net6.0\LoanSystem.Domain.csproj.AssemblyReference.cache
+C:\Users\aalva\Desktop\SEEK\.Net\prueba-markers-back\src\LoanSystem.Domain\obj\Debug\net6.0\LoanSystem.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\aalva\Desktop\SEEK\.Net\prueba-markers-back\src\LoanSystem.Domain\obj\Debug\net6.0\LoanSystem.Domain.AssemblyInfoInputs.cache
+C:\Users\aalva\Desktop\SEEK\.Net\prueba-markers-back\src\LoanSystem.Domain\obj\Debug\net6.0\LoanSystem.Domain.AssemblyInfo.cs
+C:\Users\aalva\Desktop\SEEK\.Net\prueba-markers-back\src\LoanSystem.Domain\obj\Debug\net6.0\LoanSystem.Domain.csproj.CoreCompileInputs.cache
+C:\Users\aalva\Desktop\SEEK\.Net\prueba-markers-back\src\LoanSystem.Domain\obj\Debug\net6.0\LoanSystem.Domain.dll
+C:\Users\aalva\Desktop\SEEK\.Net\prueba-markers-back\src\LoanSystem.Domain\obj\Debug\net6.0\refint\LoanSystem.Domain.dll
+C:\Users\aalva\Desktop\SEEK\.Net\prueba-markers-back\src\LoanSystem.Domain\obj\Debug\net6.0\LoanSystem.Domain.pdb
+C:\Users\aalva\Desktop\SEEK\.Net\prueba-markers-back\src\LoanSystem.Domain\obj\Debug\net6.0\ref\LoanSystem.Domain.dll

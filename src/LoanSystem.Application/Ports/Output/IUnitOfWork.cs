@@ -1,8 +1,5 @@
 namespace LoanSystem.Application.Ports.Output;
 
-/// <summary>
-/// Puerto de salida: Unidad de trabajo para transacciones
-/// </summary>
 public interface IUnitOfWork
 {
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);

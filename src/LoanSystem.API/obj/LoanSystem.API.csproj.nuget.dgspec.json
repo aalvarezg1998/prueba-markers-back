@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\aalva\\Desktop\\Prurba_markers\\backend\\src\\LoanSystem.API\\LoanSystem.API.csproj": {}
+    "C:\\Users\\aalva\\Desktop\\SEEK\\.Net\\prueba-markers-back\\src\\LoanSystem.API\\LoanSystem.API.csproj": {}
   },
   "projects": {
-    "C:\\Users\\aalva\\Desktop\\Prurba_markers\\backend\\src\\LoanSystem.API\\LoanSystem.API.csproj": {
+    "C:\\Users\\aalva\\Desktop\\SEEK\\.Net\\prueba-markers-back\\src\\LoanSystem.API\\LoanSystem.API.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\aalva\\Desktop\\Prurba_markers\\backend\\src\\LoanSystem.API\\LoanSystem.API.csproj",
+        "projectUniqueName": "C:\\Users\\aalva\\Desktop\\SEEK\\.Net\\prueba-markers-back\\src\\LoanSystem.API\\LoanSystem.API.csproj",
         "projectName": "LoanSystem.API",
-        "projectPath": "C:\\Users\\aalva\\Desktop\\Prurba_markers\\backend\\src\\LoanSystem.API\\LoanSystem.API.csproj",
+        "projectPath": "C:\\Users\\aalva\\Desktop\\SEEK\\.Net\\prueba-markers-back\\src\\LoanSystem.API\\LoanSystem.API.csproj",
         "packagesPath": "C:\\Users\\aalva\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\aalva\\Desktop\\Prurba_markers\\backend\\src\\LoanSystem.API\\obj\\",
+        "outputPath": "C:\\Users\\aalva\\Desktop\\SEEK\\.Net\\prueba-markers-back\\src\\LoanSystem.API\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -32,11 +32,11 @@
           "net6.0": {
             "targetAlias": "net6.0",
             "projectReferences": {
-              "C:\\Users\\aalva\\Desktop\\Prurba_markers\\backend\\src\\LoanSystem.Application\\LoanSystem.Application.csproj": {
-                "projectPath": "C:\\Users\\aalva\\Desktop\\Prurba_markers\\backend\\src\\LoanSystem.Application\\LoanSystem.Application.csproj"
+              "C:\\Users\\aalva\\Desktop\\SEEK\\.Net\\prueba-markers-back\\src\\LoanSystem.Application\\LoanSystem.Application.csproj": {
+                "projectPath": "C:\\Users\\aalva\\Desktop\\SEEK\\.Net\\prueba-markers-back\\src\\LoanSystem.Application\\LoanSystem.Application.csproj"
               },
-              "C:\\Users\\aalva\\Desktop\\Prurba_markers\\backend\\src\\LoanSystem.Infrastructure\\LoanSystem.Infrastructure.csproj": {
-                "projectPath": "C:\\Users\\aalva\\Desktop\\Prurba_markers\\backend\\src\\LoanSystem.Infrastructure\\LoanSystem.Infrastructure.csproj"
+              "C:\\Users\\aalva\\Desktop\\SEEK\\.Net\\prueba-markers-back\\src\\LoanSystem.Infrastructure\\LoanSystem.Infrastructure.csproj": {
+                "projectPath": "C:\\Users\\aalva\\Desktop\\SEEK\\.Net\\prueba-markers-back\\src\\LoanSystem.Infrastructure\\LoanSystem.Infrastructure.csproj"
               }
             }
           }
@@ -87,14 +87,14 @@
         }
       }
     },
-    "C:\\Users\\aalva\\Desktop\\Prurba_markers\\backend\\src\\LoanSystem.Application\\LoanSystem.Application.csproj": {
+    "C:\\Users\\aalva\\Desktop\\SEEK\\.Net\\prueba-markers-back\\src\\LoanSystem.Application\\LoanSystem.Application.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\aalva\\Desktop\\Prurba_markers\\backend\\src\\LoanSystem.Application\\LoanSystem.Application.csproj",
+        "projectUniqueName": "C:\\Users\\aalva\\Desktop\\SEEK\\.Net\\prueba-markers-back\\src\\LoanSystem.Application\\LoanSystem.Application.csproj",
         "projectName": "LoanSystem.Application",
-        "projectPath": "C:\\Users\\aalva\\Desktop\\Prurba_markers\\backend\\src\\LoanSystem.Application\\LoanSystem.Application.csproj",
+        "projectPath": "C:\\Users\\aalva\\Desktop\\SEEK\\.Net\\prueba-markers-back\\src\\LoanSystem.Application\\LoanSystem.Application.csproj",
         "packagesPath": "C:\\Users\\aalva\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\aalva\\Desktop\\Prurba_markers\\backend\\src\\LoanSystem.Application\\obj\\",
+        "outputPath": "C:\\Users\\aalva\\Desktop\\SEEK\\.Net\\prueba-markers-back\\src\\LoanSystem.Application\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -115,8 +115,8 @@
           "net6.0": {
             "targetAlias": "net6.0",
             "projectReferences": {
-              "C:\\Users\\aalva\\Desktop\\Prurba_markers\\backend\\src\\LoanSystem.Domain\\LoanSystem.Domain.csproj": {
-                "projectPath": "C:\\Users\\aalva\\Desktop\\Prurba_markers\\backend\\src\\LoanSystem.Domain\\LoanSystem.Domain.csproj"
+              "C:\\Users\\aalva\\Desktop\\SEEK\\.Net\\prueba-markers-back\\src\\LoanSystem.Domain\\LoanSystem.Domain.csproj": {
+                "projectPath": "C:\\Users\\aalva\\Desktop\\SEEK\\.Net\\prueba-markers-back\\src\\LoanSystem.Domain\\LoanSystem.Domain.csproj"
               }
             }
           }
@@ -150,14 +150,14 @@
         }
       }
     },
-    "C:\\Users\\aalva\\Desktop\\Prurba_markers\\backend\\src\\LoanSystem.Domain\\LoanSystem.Domain.csproj": {
+    "C:\\Users\\aalva\\Desktop\\SEEK\\.Net\\prueba-markers-back\\src\\LoanSystem.Domain\\LoanSystem.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\aalva\\Desktop\\Prurba_markers\\backend\\src\\LoanSystem.Domain\\LoanSystem.Domain.csproj",
+        "projectUniqueName": "C:\\Users\\aalva\\Desktop\\SEEK\\.Net\\prueba-markers-back\\src\\LoanSystem.Domain\\LoanSystem.Domain.csproj",
         "projectName": "LoanSystem.Domain",
-        "projectPath": "C:\\Users\\aalva\\Desktop\\Prurba_markers\\backend\\src\\LoanSystem.Domain\\LoanSystem.Domain.csproj",
+        "projectPath": "C:\\Users\\aalva\\Desktop\\SEEK\\.Net\\prueba-markers-back\\src\\LoanSystem.Domain\\LoanSystem.Domain.csproj",
         "packagesPath": "C:\\Users\\aalva\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\aalva\\Desktop\\Prurba_markers\\backend\\src\\LoanSystem.Domain\\obj\\",
+        "outputPath": "C:\\Users\\aalva\\Desktop\\SEEK\\.Net\\prueba-markers-back\\src\\LoanSystem.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -209,14 +209,14 @@
         }
       }
     },
-    "C:\\Users\\aalva\\Desktop\\Prurba_markers\\backend\\src\\LoanSystem.Infrastructure\\LoanSystem.Infrastructure.csproj": {
+    "C:\\Users\\aalva\\Desktop\\SEEK\\.Net\\prueba-markers-back\\src\\LoanSystem.Infrastructure\\LoanSystem.Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\aalva\\Desktop\\Prurba_markers\\backend\\src\\LoanSystem.Infrastructure\\LoanSystem.Infrastructure.csproj",
+        "projectUniqueName": "C:\\Users\\aalva\\Desktop\\SEEK\\.Net\\prueba-markers-back\\src\\LoanSystem.Infrastructure\\LoanSystem.Infrastructure.csproj",
         "projectName": "LoanSystem.Infrastructure",
-        "projectPath": "C:\\Users\\aalva\\Desktop\\Prurba_markers\\backend\\src\\LoanSystem.Infrastructure\\LoanSystem.Infrastructure.csproj",
+        "projectPath": "C:\\Users\\aalva\\Desktop\\SEEK\\.Net\\prueba-markers-back\\src\\LoanSystem.Infrastructure\\LoanSystem.Infrastructure.csproj",
         "packagesPath": "C:\\Users\\aalva\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\aalva\\Desktop\\Prurba_markers\\backend\\src\\LoanSystem.Infrastructure\\obj\\",
+        "outputPath": "C:\\Users\\aalva\\Desktop\\SEEK\\.Net\\prueba-markers-back\\src\\LoanSystem.Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -237,11 +237,11 @@
           "net6.0": {
             "targetAlias": "net6.0",
             "projectReferences": {
-              "C:\\Users\\aalva\\Desktop\\Prurba_markers\\backend\\src\\LoanSystem.Application\\LoanSystem.Application.csproj": {
-                "projectPath": "C:\\Users\\aalva\\Desktop\\Prurba_markers\\backend\\src\\LoanSystem.Application\\LoanSystem.Application.csproj"
+              "C:\\Users\\aalva\\Desktop\\SEEK\\.Net\\prueba-markers-back\\src\\LoanSystem.Application\\LoanSystem.Application.csproj": {
+                "projectPath": "C:\\Users\\aalva\\Desktop\\SEEK\\.Net\\prueba-markers-back\\src\\LoanSystem.Application\\LoanSystem.Application.csproj"
               },
-              "C:\\Users\\aalva\\Desktop\\Prurba_markers\\backend\\src\\LoanSystem.Domain\\LoanSystem.Domain.csproj": {
-                "projectPath": "C:\\Users\\aalva\\Desktop\\Prurba_markers\\backend\\src\\LoanSystem.Domain\\LoanSystem.Domain.csproj"
+              "C:\\Users\\aalva\\Desktop\\SEEK\\.Net\\prueba-markers-back\\src\\LoanSystem.Domain\\LoanSystem.Domain.csproj": {
+                "projectPath": "C:\\Users\\aalva\\Desktop\\SEEK\\.Net\\prueba-markers-back\\src\\LoanSystem.Domain\\LoanSystem.Domain.csproj"
               }
             }
           }

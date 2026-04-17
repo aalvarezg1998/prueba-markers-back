@@ -1,9 +1,5 @@
 namespace LoanSystem.Application.DTOs;
 
-/// <summary>
-/// DTO para respuestas de operaciones
-/// </summary>
-/// <typeparam name="T">Tipo de dato de respuesta</typeparam>
 public record Result<T>
 {
     public bool IsSuccess { get; init; }
@@ -30,9 +26,6 @@ public record Result<T>
     };
 }
 
-/// <summary>
-/// DTO para respuestas sin datos
-/// </summary>
 public record Result
 {
     public bool IsSuccess { get; init; }

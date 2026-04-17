@@ -5,9 +5,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LoanSystem.Infrastructure.Persistence.Repositories;
 
-/// <summary>
-/// Implementación del repositorio de préstamos
-/// </summary>
 public class LoanRepository : ILoanRepository
 {
     private readonly LoanDbContext _context;

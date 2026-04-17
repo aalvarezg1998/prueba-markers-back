@@ -7,9 +7,6 @@ using System.Text;
 
 namespace LoanSystem.Infrastructure.Security;
 
-/// <summary>
-/// Servicio de autenticación con JWT y BCrypt
-/// </summary>
 public class JwtAuthService : IAuthService
 {
     private readonly IConfiguration _configuration;
@@ -21,7 +18,7 @@ public class JwtAuthService : IAuthService
     public JwtAuthService(IConfiguration configuration)
     {
         _configuration = configuration;
-        _secretKey = _configuration["JwtSettings:SecretKey"] 
+        _secretKey = _configuration["JwtSettings:SecretKey"]
             ?? throw new InvalidOperationException("JWT SecretKey is not configured");
         _issuer = _configuration["JwtSettings:Issuer"] ?? "LoanSystemAPI";
         _audience = _configuration["JwtSettings:Audience"] ?? "LoanSystemClient";
